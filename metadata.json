@@ -1,0 +1,6 @@
+{
+  "name": "Asha Dental Clinic",
+  "description": "Asha Dental Clinic led by Dr. Suyash T. Shinde in Ambegaon Budruk, Pune. Root canal treatment, teeth cleaning, dental crowns, implants, fillings, and teeth whitening.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
