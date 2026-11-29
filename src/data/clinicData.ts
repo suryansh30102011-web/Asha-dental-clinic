@@ -40,8 +40,8 @@ export const CLINIC_INFO = {
   city: 'Pune',
   region: 'Maharashtra 411046',
   fullLocation: 'Ambegaon Budruk, Pune, Maharashtra 411046',
-  heroImage: '/src/assets/images/hero_dental_clinic_1795943193111.jpg',
-  doctorImage: '/src/assets/images/doctor_consultation_1795943193145.jpg',
+  heroImage: './src/assets/images/hero_dental_clinic_1795943193111.jpg',
+  doctorImage: './src/assets/images/doctor_consultation_1795943193145.jpg',
 } as const;
 
 export const TREATMENTS: Treatment[] = [
@@ -56,7 +56,7 @@ export const TREATMENTS: Treatment[] = [
     details:
       'Performed under effective local anesthesia with rotary instrumentation and digital imaging to clean, disinfect, and seal root canals comfortably.',
     visitEstimate: '1–2 visits · 45–60 min',
-    image: '/src/assets/images/dental_care_equipment_1795943193896.jpg',
+    image: './src/assets/images/dental_care_equipment_1795943193896.jpg',
     imageAlt: 'Precision stainless steel dental mirror and ceramic tooth crown model on a clinical tray',
   },
   {
@@ -106,7 +106,7 @@ export const TREATMENTS: Treatment[] = [
     details:
       'Routine six-month prophylaxis paired with a full periodontal and cavity check by Dr. Suyash T. Shinde.',
     visitEstimate: 'Single visit · 30–40 min',
-    image: '/src/assets/images/cosmetic_smile_care_1795943194248.jpg',
+    image: './src/assets/images/cosmetic_smile_care_1795943194248.jpg',
     imageAlt: 'Patient with a healthy, bright natural smile in soft morning daylight',
   },
   {
