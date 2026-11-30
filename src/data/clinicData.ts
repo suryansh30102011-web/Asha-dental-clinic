@@ -40,6 +40,8 @@ export const CLINIC_INFO = {
   city: 'Pune',
   region: 'Maharashtra 411046',
   fullLocation: 'Ambegaon Budruk, Pune, Maharashtra 411046',
+  whatsappDisplay: '+91 93700 89720',
+  whatsappDigits: '919370089720',
   heroImage: './src/assets/images/hero_dental_clinic_1795943193111.jpg',
   doctorImage: './src/assets/images/doctor_consultation_1795943193145.jpg',
 } as const;

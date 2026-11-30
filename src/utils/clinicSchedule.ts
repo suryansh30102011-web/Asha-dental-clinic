@@ -138,3 +138,31 @@ export function createBookingReference(day: DayName, sequenceNumber: number): st
   const padded = String(100 + sequenceNumber).padStart(3, '0');
   return `ADC-${shortDay}-${padded}`;
 }
+
+export function buildWhatsAppBookingUrl(
+  record: AppointmentRecord,
+  clinicWhatsappDigits: string,
+): string {
+  const lines = [
+    `Hello Dr. Suyash T. Shinde (Asha Dental Clinic),`,
+    `I would like to request an appointment:`,
+    `Reference: ${record.reference}`,
+    `Patient Name: ${record.patientName}`,
+    `Mobile: ${record.phone}`,
+    `Treatment: ${record.treatmentName}`,
+    `Preferred Day: ${record.day}`,
+    `Session: ${record.sessionLabel}`,
+  ];
+
+  if (record.notes.trim().length > 0) {
+    lines.push(`Notes: ${record.notes.trim()}`);
+  }
+
+  return `https://wa.me/${clinicWhatsappDigits}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+export function buildGeneralWhatsAppUrl(clinicWhatsappDigits: string): string {
+  const message =
+    'Hello Dr. Suyash T. Shinde (Asha Dental Clinic, Ambegaon Budruk, Pune), I would like to enquire about an appointment.';
+  return `https://wa.me/${clinicWhatsappDigits}?text=${encodeURIComponent(message)}`;
+}

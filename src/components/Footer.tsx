@@ -6,8 +6,8 @@ export function Footer() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
           <p className="font-display text-lg font-medium text-[#0F2C2D]">{CLINIC_INFO.name}</p>
-          <p className="mt-1 text-xs sm:text-sm text-[#5A7576]">
-            {CLINIC_INFO.doctorName} · {CLINIC_INFO.fullLocation}
+          <p className="mt-1 text-xs sm:text-sm text-[#5A7576] tabular-nums">
+            {CLINIC_INFO.doctorName} · {CLINIC_INFO.fullLocation} · {CLINIC_INFO.whatsappDisplay}
           </p>
         </div>
 

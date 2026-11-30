@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Check, Copy, MapPin, Trash2 } from 'lucide-react';
+import { Check, Copy, MapPin, MessageCircle, Phone, Trash2 } from 'lucide-react';
 import { CLINIC_INFO, DayName, TREATMENTS, WEEKLY_SCHEDULE } from '../data/clinicData';
 import {
   AppointmentFormInput,
   AppointmentRecord,
+  buildGeneralWhatsAppUrl,
+  buildWhatsAppBookingUrl,
   createBookingReference,
   getAvailableSessionsForDay,
   normalizeIndianPhone,
@@ -124,6 +126,8 @@ export function VisitAndBookingSection({
     }
   };
 
+  const generalWhatsAppUrl = buildGeneralWhatsAppUrl(CLINIC_INFO.whatsappDigits);
+
   return (
     <section id="visit" className="scroll-mt-20 py-16 sm:py-20 border-t border-[#E3EBEB]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -139,7 +143,8 @@ export function VisitAndBookingSection({
               </h2>
               <p className="mt-3 text-base text-[#4B6667] leading-relaxed">
                 Conveniently located for patients across Ambegaon Budruk, Katraj, and nearby
-                neighbourhoods. Request your preferred morning or evening slot online.
+                neighbourhoods. Request your preferred morning or evening slot online or via
+                WhatsApp.
               </p>
             </div>
 
@@ -181,6 +186,29 @@ export function VisitAndBookingSection({
                 </button>
               </div>
 
+              <div className="pt-4 border-t border-[#E8EFEF] flex items-center justify-between gap-4">
+                <div className="flex items-start gap-2.5">
+                  <Phone
+                    className="w-4 h-4 text-[#0F4C4C] mt-0.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <div className="text-sm text-[#1E3B3C]">
+                    <p className="font-medium tabular-nums">{CLINIC_INFO.whatsappDisplay}</p>
+                    <p className="text-xs text-[#4B6667]">Clinic Phone & WhatsApp</p>
+                  </div>
+                </div>
+
+                <a
+                  href={generalWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#0F4C4C] hover:bg-[#0B393A] rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4C4C]"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+
               <div className="pt-4 border-t border-[#E8EFEF] text-xs text-[#4B6667] space-y-1.5">
                 <p className="font-semibold text-[#0F2C2D]">Before your visit</p>
                 <p>
@@ -217,6 +245,15 @@ export function VisitAndBookingSection({
                         <p className="text-xs text-[#4B6667] mt-0.5 tabular-nums">
                           {item.patientName} · {item.sessionLabel}
                         </p>
+                        <a
+                          href={buildWhatsAppBookingUrl(item, CLINIC_INFO.whatsappDigits)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#0F4C4C] hover:underline underline-offset-4"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Send on WhatsApp</span>
+                        </a>
                       </div>
                       <button
                         type="button"
@@ -248,12 +285,12 @@ export function VisitAndBookingSection({
                 <div
                   role="status"
                   aria-live="polite"
-                  className="mb-6 p-5 rounded-xl border border-[#B7D6D6] bg-[#EFF7F7]"
+                  className="mb-6 p-5 rounded-xl border border-[#B7D6D6] bg-[#EFF7F7] space-y-4"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="text-xs font-semibold text-[#0F4C4C] tabular-nums">
-                        Request Confirmed · Ref {latestConfirmation.reference}
+                        Request Prepared · Ref {latestConfirmation.reference}
                       </p>
                       <p className="mt-1 text-base font-semibold text-[#0F2C2D]">
                         {latestConfirmation.patientName} — {latestConfirmation.treatmentName}
@@ -262,10 +299,8 @@ export function VisitAndBookingSection({
                         {latestConfirmation.day} · {latestConfirmation.sessionLabel}
                       </p>
                       <p className="mt-2 text-xs text-[#4B6667]">
-                        Asha Dental Clinic, Ambegaon Budruk, Pune · Callback number:{' '}
-                        <span className="tabular-nums font-medium">
-                          {latestConfirmation.phone}
-                        </span>
+                        Send this booking summary to {CLINIC_INFO.whatsappDisplay} on WhatsApp so
+                        the clinic receives your request immediately.
                       </p>
                     </div>
                     <button
@@ -275,6 +310,21 @@ export function VisitAndBookingSection({
                     >
                       Dismiss
                     </button>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={buildWhatsAppBookingUrl(
+                        latestConfirmation,
+                        CLINIC_INFO.whatsappDigits,
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#0F4C4C] hover:bg-[#0B393A] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4C4C]"
+                    >
+                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                      <span>Send Booking on WhatsApp</span>
+                    </a>
                   </div>
                 </div>
               )}
@@ -481,13 +531,17 @@ export function VisitAndBookingSection({
                   />
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-2 space-y-2">
                   <button
                     type="submit"
                     className="w-full sm:w-auto px-6 py-3 text-sm font-medium text-white bg-[#0F4C4C] hover:bg-[#0B393A] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4C4C]"
                   >
                     Confirm Appointment Request
                   </button>
+                  <p className="text-xs text-[#5A7576]">
+                    Prepares your booking summary with a one-tap WhatsApp link to{' '}
+                    <span className="tabular-nums">{CLINIC_INFO.whatsappDisplay}</span>.
+                  </p>
                 </div>
               </form>
             </div>

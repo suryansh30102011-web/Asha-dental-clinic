@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TREATMENTS, WEEKLY_SCHEDULE } from '../data/clinicData';
 import {
+  buildGeneralWhatsAppUrl,
+  buildWhatsAppBookingUrl,
   createBookingReference,
   filterTreatments,
   getAvailableSessionsForDay,
@@ -106,4 +108,37 @@ test('appointment validation enforces name, phone, open day, and session availab
 test('booking reference formats predictably', () => {
   assert.equal(createBookingReference('Tuesday', 1), 'ADC-TUE-101');
   assert.equal(createBookingReference('Saturday', 12), 'ADC-SAT-112');
+});
+
+test('WhatsApp booking URL encodes clinic digits and booking details', () => {
+  const url = buildWhatsAppBookingUrl(
+    {
+      id: '1',
+      reference: 'ADC-THU-101',
+      patientName: 'Aarav Kulkarni',
+      phone: '9822012345',
+      treatmentId: 'root-canal-treatment',
+      treatmentName: 'Root Canal Treatment',
+      day: 'Thursday',
+      sessionLabel: 'Evening (5:30–9 PM)',
+      notes: 'Tooth pain',
+      createdAt: '30 Nov 2026',
+    },
+    '919370089720',
+  );
+
+  assert.ok(url.startsWith('https://wa.me/919370089720?text='));
+  const decoded = decodeURIComponent(url.split('?text=')[1]);
+  assert.ok(decoded.includes('ADC-THU-101'));
+  assert.ok(decoded.includes('Aarav Kulkarni'));
+  assert.ok(decoded.includes('9822012345'));
+  assert.ok(decoded.includes('Root Canal Treatment'));
+  assert.ok(decoded.includes('Thursday'));
+  assert.ok(decoded.includes('Evening (5:30–9 PM)'));
+  assert.ok(decoded.includes('Tooth pain'));
+});
+
+test('general WhatsApp URL targets clinic number', () => {
+  const url = buildGeneralWhatsAppUrl('919370089720');
+  assert.ok(url.startsWith('https://wa.me/919370089720?text='));
 });
